@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords"
+        content="wrappixel, admin dashboard, html css dashboard, web dashboard, bootstrap 5 admin, bootstrap 5, css3 dashboard, bootstrap 5 dashboard, Matrix lite admin bootstrap 5 dashboard, frontend, responsive bootstrap 5 admin template, Matrix admin lite design, Matrix admin lite dashboard bootstrap 5 dashboard template" />
+    <meta name="description"
+        content="Matrix Admin Lite Free Version is powerful and clean admin dashboard template, inpired from Bootstrap Framework" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>
+        <%title%>
+    </title>
+
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon.png" />
+    <%- include("../layout/cssLink") %>
+
+</head>
+
+<body>
+    <%- include ("../layout/Loader")%>
+        <div id="main-wrapper" data-layout="vertical" data-navbarbg="skin5" data-sidebartype="full"
+            data-sidebar-position="absolute" data-header-position="absolute" data-boxed-layout="full">
+
+            <%- include ("../layout/Header")%>
+
+            <%- include ("../layout/sidebar")%>
+
+
+
+                    <div class="page-wrapper">
+                        <div class="page-breadcrumb">
+                            <div class="row">
+                                <div class="col-12 d-flex no-block align-items-center">
+                                    <h4 class="page-title">Add product</h4>
+                                    <div class="ms-auto text-end">
+                                        <nav aria-label="breadcrumb">
+                                            <ol class="breadcrumb">
+                                                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                                                <li class="breadcrumb-item active" aria-current="page">
+                                                    Add product
+                                                </li>
+                                            </ol>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="container-fluid">
+                            <div class="card">
+                                <div class="card">
+                                    <form class="form-horizontal" method="post" action="/api/product">
+                                        <div class="card-body">
+                                            <div class="form-group row">
+                                                <label for="fname"
+                                                    class="col-sm-3 text-end control-label col-form-label">Add
+                                                    Category</label>
+                                                <div class="col-sm-6">
+                                                    <select name="Category" id="" class="form-control">
+                                                        <option value="">--select category--</option>
+                                                        <% allcategory.forEach((Category)=>{%>
+                                                            <option value="<%=Category._id%>">
+                                                                <%=Category.Cat_name%>
+                                                            </option>
+                                                            <%})%>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                            <div class="form-group row">
+                                                <label for="fname" class="col-sm-3 text-end control-label col-form-label">
+                                                    Add product
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" name="p_name" class="form-control" placeholder="enter product name" />
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Submit button -->
+                                            <div class="form-group row">
+                                                <div class="col-sm-6 offset-sm-3">
+                                                    <button type="submit" class="btn btn-primary">Add Product</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        
+                                        
+                                    </form>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <%- include ("../layout/Footer")%>
+
+                    </div>
+
+        </div>
+
+        <%- include ("../layout/jsLink")%>
+</body>
+
+</html>
